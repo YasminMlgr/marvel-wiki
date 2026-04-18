@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Share+Tech+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    background-color: #0a0a0a;
+    color: white;
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: #E62429; border-radius: 3px; }
+}
+
+@layer components {
+  .hero-grid-bg {
+    background-image: 
+      linear-gradient(rgba(230, 36, 41, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(230, 36, 41, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .card-hover {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(230, 36, 41, 0.3);
+  }
+  .stat-bar {
+    height: 6px;
+    background: #2a2a2a;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .stat-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #E62429, #F5A623);
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .nav-link {
+    position: relative;
+    color: #9ca3af;
+    transition: color 0.2s;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #E62429;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover { color: white; }
+  .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+  .nav-link.active { color: white; }
+  .input-field {
+    width: 100%;
+    background-color: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    color: white;
+    border-radius: 4px;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: 'Barlow', sans-serif;
+  }
+  .input-field:focus { border-color: #E62429; }
+  .input-field::placeholder { color: #4b5563; }
+  .btn-primary {
+    background: #E62429;
+    color: white;
+    font-weight: 600;
+    padding: 8px 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: all 0.2s;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: #c41f23; }
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3rem;
+    letter-spacing: 0.05em;
+    color: white;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    font-family: 'Share Tech Mono', monospace;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .tag-good { background: rgba(20,83,45,0.4); color: #4ade80; border: 1px solid rgba(20,83,45,0.5); }
+  .tag-bad { background: rgba(127,29,29,0.4); color: #f87171; border: 1px solid rgba(127,29,29,0.5); }
+  .tag-neutral { background: #1f2937; color: #9ca3af; border: 1px solid #374151; }
+}
